@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { Worker, Viewer } from "@react-pdf-viewer/core";
-import "@react-pdf-viewer/core/lib/styles/index.css";
+
+const resumeUrl = `${import.meta.env.BASE_URL}Anuj_Resume.pdf`;
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,12 +52,14 @@ const Navbar = () => {
                   {item.name}
                 </a>
               ))}
-              <button
-                onClick={() => setIsModalOpen(true)}
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-full transition-colors"
               >
                 Resume
-              </button>
+              </a>
             </div>
 
             {/* Mobile Menu Button */}
@@ -88,43 +89,20 @@ const Navbar = () => {
                     {item.name}
                   </a>
                 ))}
-                <button
-                  onClick={() => {
-                    setIsModalOpen(true);
-                    setIsOpen(false);
-                  }}
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
                   className="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-full transition-colors text-center"
                 >
                   Resume
-                </button>
+                </a>
               </div>
             </div>
           )}
         </div>
       </nav>
-
-      {/* Resume Modal */}
-      {isModalOpen && (
-  <div className="fixed inset-0 bg-black/75 z-50 flex items-center justify-center">
-    <div className="relative bg-white rounded-lg shadow-lg w-[90vw] max-w-6xl h-[90vh]">
-      <Worker
-        workerUrl={`https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js`}
-      >
-        <div className="p-4 h-full">
-          <Viewer fileUrl="https://raw.githubusercontent.com/anujmarisetty/Portfolio/main/public/Anuj_Resume.pdf" />
-        </div>
-      </Worker>
-    </div>
-    {/* Close Button */}
-    <button
-      className="absolute top-5 right-5 bg-red-500 text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg"
-      onClick={() => setIsModalOpen(false)}
-    >
-      <X />
-    </button>
-  </div>
-)}
-
     </>
   );
 };
